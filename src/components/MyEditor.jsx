@@ -12,6 +12,21 @@ const MyEditor = () => {
   };
 
   //detection the source content
+  const detectContentSource = (pastedContent) => {
+    if (
+      pastedContent.includes("mso-cellspacing") ||
+      pastedContent.includes("<table")
+    ) {
+      return "Excel";
+    }
+
+    if (pastedContent.includes("mso-") || pastedContent.includes("MsoNormal")) {
+      return "MS Office";
+    }
+
+    return null;
+  };
+
 
 };
 

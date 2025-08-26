@@ -27,7 +27,39 @@ const MyEditor = () => {
     return null;
   };
 
+  return (
+    <div>
+      <Editor
+        //the add api for .env file
+        apiKey={import.meta.env.VITE_TinyMCE_API}
+        value={content}
+        init={{
+          height: 600,
+          menubar: false,
+          plugins: [
+            "paste",
+            "advlist",
+            "autolink",
+            "lists",
+            "link",
+            "image",
+            "charmap",
+            "preview",
+            "anchor",
+            "searchreplace",
+            "visualblocks",
+            "code",
+            "fullscreen",
+            "insertdatetime",
+            "media",
+            "table",
+            "code",
+            "help",
 
+        }}
+      ></Editor>
+    </div>
+  );
 };
 
 export default MyEditor;

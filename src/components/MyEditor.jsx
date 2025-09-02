@@ -55,6 +55,14 @@ const MyEditor = () => {
             "table",
             "code",
             "help",
+            "wordcount",
+          ],
+          toolbar:
+            "undo redo | formatselect | blocks |" +
+            "bold italic forecolor | alignleft aligncenter " +
+            "alignright alignjustify | bullist numlist outdent indent | " +
+            "removeformat | help",
+
 
         }}
       ></Editor>

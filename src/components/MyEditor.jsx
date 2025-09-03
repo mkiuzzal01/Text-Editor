@@ -63,6 +63,33 @@ const MyEditor = () => {
             "alignright alignjustify | bullist numlist outdent indent | " +
             "removeformat | help",
 
+          statusbar: false,
+
+          paste_preprocess: function (plugins, args) {
+            const pastedContent = args.content;
+            const contentSource = detectContentSource(pastedContent);
+
+            //check the source of content
+            if (contentSource) {
+              alert(`Content From ${contentSource} Detected`);
+              const keepFormatting = window.confirm(
+                `Do you want to keep the original formatting from ${contentSource}?`
+              );
+              if (!keepFormatting) {
+                args.content = handleCleanContent(pastedContent);
+              }
+
+              //otherwise basic formatting
+            } else {
+              const keepFormatting = window.confirm(
+                "Do you want to keep basic format?"
+              );
+              if (!keepFormatting) {
+                args.content = handleCleanContent(pastedContent);
+              }
+            }
+          },
+        }}
 
         }}
       ></Editor>

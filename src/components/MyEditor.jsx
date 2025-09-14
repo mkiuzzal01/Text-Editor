@@ -90,7 +90,8 @@ const MyEditor = () => {
             }
           },
         }}
-
+        onEditorChange={(newContent) => {
+          setContent(newContent);
         }}
       ></Editor>
     </div>

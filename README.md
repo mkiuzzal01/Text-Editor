@@ -10,3 +10,8 @@ The extension will enable users to seamlessly paste content from various sources
   Formatting Options: Users will be prompted to retain or discard the original formatting. This allows for flexibility based on user preferences.
   
   Content Sanitization: The primary goal is to ensure the pasted content appears clean and consistent, free from unnecessary HTML tags and rogue formatting.
+  
+## Uses Technology:
+JavaScript, ReactJS, TinyMCE, Tailwindcss
+
+## If you want the project to run on your local machine follow the steps:

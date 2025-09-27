@@ -15,3 +15,9 @@ The extension will enable users to seamlessly paste content from various sources
 JavaScript, ReactJS, TinyMCE, Tailwindcss
 
 ## If you want the project to run on your local machine follow the steps:
+
+* Clone the Project on your PC
+* Open the project on your IDE
+* write  your terminal " npm install "
+* set .env variable for TinyMCE API
+*  " npm run dev "

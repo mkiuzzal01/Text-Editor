@@ -1,5 +1,5 @@
 /**
- * Helpers to identify pasted document origins and sanitize HTML to plain text.
+ * Helpers to identify pasted document origins, clean markup, and compute editor stats.
  */
 export function stripFormatting(htmlContent) {
   if (!htmlContent) return "";
@@ -20,4 +20,14 @@ export function identifyPasteOrigin(htmlContent) {
     return "MS Office";
   }
   return null;
+}
+
+export function getDocumentMetrics(htmlContent) {
+  const text = stripFormatting(htmlContent);
+  const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+  return {
+    words,
+    characters: text.length,
+    plainText: text,
+  };
 }

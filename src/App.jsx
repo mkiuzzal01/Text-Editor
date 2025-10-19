@@ -2,12 +2,16 @@ import MyEditor from "./components/MyEditor";
 
 function App() {
   return (
-    <div className="m-1">
-      <h1 className="text-center font-serif text-2xl pt-2">Text Editor</h1>
-      <p className="text-center pb-2">
-        You can past any content from MS Office, Google Doc and Excel
-      </p>
-      <MyEditor></MyEditor>
+    <div className="min-h-screen bg-slate-50 px-4 py-6">
+      <div className="mx-auto max-w-5xl">
+        <h1 className="text-center font-serif text-3xl font-bold text-slate-800">
+          Rich Text Editor
+        </h1>
+        <p className="mt-1 pb-4 text-center text-sm text-slate-600">
+          Paste content cleanly from MS Office, Google Docs, and Excel
+        </p>
+        <MyEditor />
+      </div>
     </div>
   );
 }

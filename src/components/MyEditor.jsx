@@ -1,99 +1,42 @@
 import { Editor } from "@tinymce/tinymce-react";
-import React, { useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
+import {
+  getDocumentMetrics,
+  identifyPasteOrigin,
+  stripFormatting,
+} from "../utils/pasteSanitizer";
+
+const DRAFT_STORAGE_KEY = "text-editor-draft";
 
 const MyEditor = () => {
   const [content, setContent] = useState("");
+  const [pasteMode, setPasteMode] = useState("ask");
+  const [statusMessage, setStatusMessage] = useState("");
+  const pasteModeRef = useRef(pasteMode);
+  pasteModeRef.current = pasteMode;
 
-  //the function for clean content
-  const handleCleanContent = (pastedContent) => {
-    const element = document.createElement("html");
-    element.innerHTML = pastedContent;
-    return element.innerText || element.textContent || "";
-  };
-
-  //detection the source content
-  const detectContentSource = (pastedContent) => {
-    if (
-      pastedContent.includes("mso-cellspacing") ||
-      pastedContent.includes("<table")
-    ) {
-      return "Excel";
-    }
-
-    if (pastedContent.includes("mso-") || pastedContent.includes("MsoNormal")) {
-      return "MS Office";
-    }
-
-    return null;
-  };
+  const metrics = useMemo(() => getDocumentMetrics(content), [content]);
 
   return (
-    <div>
+    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <Editor
-        //the add api for .env file
         apiKey={import.meta.env.VITE_TinyMCE_API}
         value={content}
         init={{
-          height: 600,
+          height: 540,
           menubar: false,
           plugins: [
-            "paste",
-            "advlist",
-            "autolink",
-            "lists",
-            "link",
-            "image",
-            "charmap",
-            "preview",
-            "anchor",
-            "searchreplace",
-            "visualblocks",
-            "code",
-            "fullscreen",
-            "insertdatetime",
-            "media",
-            "table",
-            "code",
-            "help",
-            "wordcount",
+            "advlist", "autolink", "lists", "link", "image", "charmap",
+            "preview", "anchor", "searchreplace", "visualblocks", "code",
+            "fullscreen", "insertdatetime", "media", "table", "help", "wordcount",
           ],
           toolbar:
-            "undo redo | formatselect | blocks |" +
-            "bold italic forecolor | alignleft aligncenter " +
-            "alignright alignjustify | bullist numlist outdent indent | " +
-            "removeformat | help",
-
+            "undo redo | blocks | bold italic forecolor | alignleft aligncenter " +
+            "alignright alignjustify | bullist numlist outdent indent | removeformat | help",
           statusbar: false,
-
-          paste_preprocess: function (plugins, args) {
-            const pastedContent = args.content;
-            const contentSource = detectContentSource(pastedContent);
-
-            //check the source of content
-            if (contentSource) {
-              alert(`Content From ${contentSource} Detected`);
-              const keepFormatting = window.confirm(
-                `Do you want to keep the original formatting from ${contentSource}?`
-              );
-              if (!keepFormatting) {
-                args.content = handleCleanContent(pastedContent);
-              }
-
-              //otherwise basic formatting
-            } else {
-              const keepFormatting = window.confirm(
-                "Do you want to keep basic format?"
-              );
-              if (!keepFormatting) {
-                args.content = handleCleanContent(pastedContent);
-              }
-            }
-          },
         }}
-        onEditorChange={(newContent) => {
-          setContent(newContent);
-        }}
-      ></Editor>
+        onEditorChange={(newContent) => setContent(newContent)}
+      />
     </div>
   );
 };

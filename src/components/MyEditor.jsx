@@ -9,13 +9,23 @@ import {
 const DRAFT_STORAGE_KEY = "text-editor-draft";
 
 const MyEditor = () => {
-  const [content, setContent] = useState("");
+  const [content, setContent] = useState(() => localStorage.getItem(DRAFT_STORAGE_KEY) || "");
   const [pasteMode, setPasteMode] = useState("ask");
   const [statusMessage, setStatusMessage] = useState("");
   const pasteModeRef = useRef(pasteMode);
   pasteModeRef.current = pasteMode;
 
   const metrics = useMemo(() => getDocumentMetrics(content), [content]);
+
+  const showTemporaryStatus = (message) => {
+    setStatusMessage(message);
+    setTimeout(() => setStatusMessage(""), 2500);
+  };
+
+  const handleSaveDraft = () => {
+    localStorage.setItem(DRAFT_STORAGE_KEY, content);
+    showTemporaryStatus("Draft saved to browser storage");
+  };
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">

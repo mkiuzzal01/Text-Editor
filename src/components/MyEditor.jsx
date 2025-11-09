@@ -27,6 +27,12 @@ const MyEditor = () => {
     showTemporaryStatus("Draft saved to browser storage");
   };
 
+  const handleCopyPlainText = async () => {
+    if (!metrics.plainText) return;
+    await navigator.clipboard.writeText(metrics.plainText);
+    showTemporaryStatus("Copied plain text to clipboard");
+  };
+
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <Editor

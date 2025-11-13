@@ -15,6 +15,7 @@ const MyEditor = () => {
   const pasteModeRef = useRef(pasteMode);
   pasteModeRef.current = pasteMode;
 
+  const apiKey = import.meta.env.VITE_TinyMCE_API;
   const metrics = useMemo(() => getDocumentMetrics(content), [content]);
 
   const showTemporaryStatus = (message) => {
@@ -48,7 +49,7 @@ const MyEditor = () => {
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <Editor
-        apiKey={import.meta.env.VITE_TinyMCE_API}
+        apiKey={apiKey}
         value={content}
         init={{
           height: 540,

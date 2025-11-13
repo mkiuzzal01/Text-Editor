@@ -33,6 +33,18 @@ const MyEditor = () => {
     showTemporaryStatus("Copied plain text to clipboard");
   };
 
+  const handleCopyHtml = async () => {
+    if (!content) return;
+    await navigator.clipboard.writeText(content);
+    showTemporaryStatus("Copied HTML markup to clipboard");
+  };
+
+  const handleClearEditor = () => {
+    setContent("");
+    localStorage.removeItem(DRAFT_STORAGE_KEY);
+    showTemporaryStatus("Cleared editor content and draft");
+  };
+
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <Editor

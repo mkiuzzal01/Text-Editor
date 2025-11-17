@@ -48,6 +48,23 @@ const MyEditor = () => {
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <div className="flex items-center gap-2 text-sm">
+          <label htmlFor="paste-mode" className="font-medium text-slate-700">
+            Paste Mode:
+          </label>
+          <select
+            id="paste-mode"
+            value={pasteMode}
+            onChange={(e) => setPasteMode(e.target.value)}
+            className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-slate-700"
+          >
+            <option value="ask">Ask on Paste</option>
+            <option value="clean">Auto Clean Formatting</option>
+            <option value="keep">Keep Formatting</option>
+          </select>
+        </div>
+      </div>
       <Editor
         apiKey={apiKey}
         value={content}

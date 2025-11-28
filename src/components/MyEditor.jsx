@@ -64,6 +64,15 @@ const MyEditor = () => {
             <option value="keep">Keep Formatting</option>
           </select>
         </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleSaveDraft}
+            className="rounded-md bg-slate-800 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-700"
+          >
+            Save Draft
+          </button>
+        </div>
       </div>
       <Editor
         apiKey={apiKey}

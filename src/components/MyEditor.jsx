@@ -72,6 +72,20 @@ const MyEditor = () => {
           >
             Save Draft
           </button>
+          <button
+            type="button"
+            onClick={handleCopyPlainText}
+            className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+          >
+            Copy Text
+          </button>
+          <button
+            type="button"
+            onClick={handleCopyHtml}
+            className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+          >
+            Copy HTML
+          </button>
         </div>
       </div>
       <Editor

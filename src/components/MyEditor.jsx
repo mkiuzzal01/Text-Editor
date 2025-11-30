@@ -86,6 +86,13 @@ const MyEditor = () => {
           >
             Copy HTML
           </button>
+          <button
+            type="button"
+            onClick={handleClearEditor}
+            className="rounded-md border border-rose-200 px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-50"
+          >
+            Clear
+          </button>
         </div>
       </div>
       <Editor

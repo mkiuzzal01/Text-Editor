@@ -110,6 +110,21 @@ const MyEditor = () => {
             "undo redo | blocks | bold italic forecolor | alignleft aligncenter " +
             "alignright alignjustify | bullist numlist outdent indent | removeformat | help",
           statusbar: false,
+          paste_preprocess: (_pluginApi, args) => {
+            const mode = pasteModeRef.current;
+            const origin = identifyPasteOrigin(args.content);
+            if (mode === "keep") return;
+            if (mode === "clean") {
+              args.content = stripFormatting(args.content);
+              showTemporaryStatus(origin ? `Auto-cleaned ${origin} paste` : "Auto-cleaned pasted text");
+              return;
+            }
+            const sourceLabel = origin ? `Content from ${origin} detected. ` : "";
+            const keepFormat = window.confirm(`${sourceLabel}Keep original formatting?`);
+            if (!keepFormat) {
+              args.content = stripFormatting(args.content);
+            }
+          },
         }}
         onEditorChange={(newContent) => setContent(newContent)}
       />

@@ -48,6 +48,11 @@ const MyEditor = () => {
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      {!apiKey && (
+        <div className="mb-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+          Set VITE_TinyMCE_API in your .env file to enable full TinyMCE cloud features.
+        </div>
+      )}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <div className="flex items-center gap-2 text-sm">
           <label htmlFor="paste-mode" className="font-medium text-slate-700">

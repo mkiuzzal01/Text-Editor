@@ -133,6 +133,15 @@ const MyEditor = () => {
         }}
         onEditorChange={(newContent) => setContent(newContent)}
       />
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-4">
+          <span>Words: <strong className="text-slate-700">{metrics.words}</strong></span>
+          <span>Characters: <strong className="text-slate-700">{metrics.characters}</strong></span>
+        </div>
+        {statusMessage && (
+          <span className="font-medium text-emerald-700">{statusMessage}</span>
+        )}
+      </div>
     </div>
   );
 };

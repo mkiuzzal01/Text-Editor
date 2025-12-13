@@ -40,6 +40,18 @@ const MyEditor = () => {
     showTemporaryStatus("Copied HTML markup to clipboard");
   };
 
+  const handleDownloadText = () => {
+    if (!metrics.plainText) return;
+    const blob = new Blob([metrics.plainText], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "document.txt";
+    link.click();
+    URL.revokeObjectURL(url);
+    showTemporaryStatus("Downloaded document.txt");
+  };
+
   const handleClearEditor = () => {
     setContent("");
     localStorage.removeItem(DRAFT_STORAGE_KEY);
@@ -90,6 +102,13 @@ const MyEditor = () => {
             className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
           >
             Copy HTML
+          </button>
+          <button
+            type="button"
+            onClick={handleDownloadText}
+            className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+          >
+            Export .txt
           </button>
           <button
             type="button"

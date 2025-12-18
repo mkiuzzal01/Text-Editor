@@ -91,22 +91,25 @@ const MyEditor = () => {
           </button>
           <button
             type="button"
+            disabled={!metrics.plainText}
             onClick={handleCopyPlainText}
-            className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+            className="disabled:opacity-50 rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
           >
             Copy Text
           </button>
           <button
             type="button"
+            disabled={!content}
             onClick={handleCopyHtml}
-            className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+            className="disabled:opacity-50 rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
           >
             Copy HTML
           </button>
           <button
             type="button"
+            disabled={!metrics.plainText}
             onClick={handleDownloadText}
-            className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+            className="disabled:opacity-50 rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
           >
             Export .txt
           </button>
